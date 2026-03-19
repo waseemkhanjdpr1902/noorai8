@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile — NoorAI</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vars.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="geo-pattern"></div>
+<div class="mesh-overlay"></div>
+
+<div class="app-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <a href="/dashboard" class="logo">
+        <div class="logo-mark">ن</div>
+        <span class="logo-text">Noor<span>AI</span></span>
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="sidebar-section">Main</span>
+      <a href="/dashboard" class="sidebar-link"><span class="icon">🏠</span> Dashboard</a>
+      <a href="/chat" class="sidebar-link"><span class="icon">💬</span> AI Chat</a>
+      <a href="/quran" class="sidebar-link"><span class="icon">📖</span> Quran Reader</a>
+      <a href="/hadith" class="sidebar-link"><span class="icon">📜</span> Hadith Library</a>
+      <span class="sidebar-section">Account</span>
+      <a href="/subscription" class="sidebar-link"><span class="icon">⭐</span> Upgrade</a>
+      <a href="/profile" class="sidebar-link active"><span class="icon">👤</span> Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-avatar">A</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-name">Loading…</div>
+          <div class="user-plan" id="sidebar-plan"></div>
+        </div>
+        <button class="btn-icon" data-action="logout" title="Sign out">⬡</button>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <main class="app-main">
+    <header class="app-header">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Menu">☰</button>
+      <span class="app-header-title">My Profile</span>
+    </header>
+
+    <div class="app-content">
+      <div style="max-width:700px;margin:0 auto">
+
+        <!-- Profile card -->
+        <div class="card reveal" style="margin-bottom:1.5rem">
+          <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem">
+            <div class="user-avatar" id="profile-avatar" style="width:72px;height:72px;font-size:2rem;flex-shrink:0">A</div>
+            <div>
+              <h2 id="profile-name" style="font-family:var(--font-display);font-size:1.4rem;color:var(--white);margin-bottom:0.3rem">Loading…</h2>
+              <div id="profile-email" style="font-family:var(--font-ui);font-size:0.88rem;color:var(--text-muted);margin-bottom:0.5rem"></div>
+              <span id="profile-plan-badge" class="badge badge-gold"></span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+            <div style="background:var(--navy-mid);border-radius:10px;padding:1rem;text-align:center">
+              <div style="font-family:var(--font-display);font-size:1.5rem;color:var(--white)" id="stat-messages">–</div>
+              <div style="font-family:var(--font-ui);font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem">AI Messages Left</div>
+            </div>
+            <div style="background:var(--navy-mid);border-radius:10px;padding:1rem;text-align:center">
+              <div style="font-family:var(--font-display);font-size:1.5rem;color:var(--white)" id="stat-bookmarks">0</div>
+              <div style="font-family:var(--font-ui);font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem">Bookmarks</div>
+            </div>
+            <div style="background:var(--navy-mid);border-radius:10px;padding:1rem;text-align:center">
+              <div style="font-family:var(--font-display);font-size:1.5rem;color:var(--white)" id="stat-member">–</div>
+              <div style="font-family:var(--font-ui);font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem">Member Since</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit profile form -->
+        <div class="card reveal" style="margin-bottom:1.5rem">
+          <h3 style="font-family:var(--font-display);font-size:1rem;color:var(--white);margin-bottom:1.5rem">Edit Profile</h3>
+          <div id="profile-success" class="auth-success hidden" style="margin-bottom:1rem"><span>✓</span> Profile updated successfully!</div>
+          <div id="profile-error" class="auth-error hidden" style="margin-bottom:1rem"><span>⚠</span> <span id="profile-error-msg"></span></div>
+
+          <form id="profile-form" class="form-stack">
+            <div class="form-group">
+              <label class="form-label" for="edit-name">Full Name</label>
+              <div class="input-wrapper">
+                <span class="input-icon">👤</span>
+                <input class="form-input" type="text" id="edit-name" autocomplete="name">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-email">Email Address</label>
+              <div class="input-wrapper">
+                <span class="input-icon">✉</span>
+                <input class="form-input" type="email" id="edit-email" autocomplete="email">
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end">
+              <button type="submit" class="btn btn-primary" id="save-profile-btn">
+                <span class="btn-text">Save Changes</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Change password -->
+        <div class="card reveal" style="margin-bottom:1.5rem">
+          <h3 style="font-family:var(--font-display);font-size:1rem;color:var(--white);margin-bottom:1.5rem">Change Password</h3>
+          <div id="pw-success" class="auth-success hidden" style="margin-bottom:1rem"><span>✓</span> Password changed successfully!</div>
+          <div id="pw-error" class="auth-error hidden" style="margin-bottom:1rem"><span>⚠</span> <span id="pw-error-msg"></span></div>
+
+          <form id="password-form" class="form-stack">
+            <div class="form-group">
+              <label class="form-label" for="current-pw">Current Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔒</span>
+                <input class="form-input" type="password" id="current-pw" autocomplete="current-password">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-pw">New Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔒</span>
+                <input class="form-input" type="password" id="new-pw" autocomplete="new-password" placeholder="Min. 8 characters">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="confirm-pw">Confirm New Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔒</span>
+                <input class="form-input" type="password" id="confirm-pw" autocomplete="new-password">
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end">
+              <button type="submit" class="btn btn-secondary" id="change-pw-btn">
+                <span class="btn-text">Update Password</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Subscription info -->
+        <div class="card reveal" style="margin-bottom:1.5rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+            <h3 style="font-family:var(--font-display);font-size:1rem;color:var(--white)">Subscription</h3>
+            <a href="/subscription" class="btn btn-primary btn-sm">Manage Plans ✦</a>
+          </div>
+          <div id="subscription-info" style="font-family:var(--font-ui);font-size:0.88rem;color:var(--text-muted)"></div>
+        </div>
+
+        <!-- Danger zone -->
+        <div class="card reveal" style="border-color:rgba(231,76,60,0.25);margin-bottom:2rem">
+          <h3 style="font-family:var(--font-display);font-size:1rem;color:var(--error);margin-bottom:1rem">Danger Zone</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+            <div>
+              <div style="font-family:var(--font-ui);font-size:0.88rem;color:var(--cream-dim)">Clear all conversations</div>
+              <div style="font-family:var(--font-ui);font-size:0.78rem;color:var(--text-muted)">This will permanently delete all your AI chat history</div>
+            </div>
+            <button class="btn btn-danger btn-sm" id="clear-convs-btn">Clear History</button>
+          </div>
+          <div style="height:1px;background:rgba(231,76,60,0.15);margin:1rem 0"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+            <div>
+              <div style="font-family:var(--font-ui);font-size:0.88rem;color:var(--cream-dim)">Sign out of NoorAI</div>
+              <div style="font-family:var(--font-ui);font-size:0.78rem;color:var(--text-muted)">You can always sign back in</div>
+            </div>
+            <button class="btn btn-danger btn-sm" data-action="logout">Sign Out</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/payment.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (!Auth.requireAuth('/profile.html')) return;
+
+  const user = Auth.getCurrentUser();
+
+  // ── Populate profile
+  document.getElementById('profile-avatar').textContent  = user.name.charAt(0).toUpperCase();
+  document.getElementById('profile-name').textContent    = user.name;
+  document.getElementById('profile-email').textContent   = user.email;
+  document.getElementById('edit-name').value             = user.name;
+  document.getElementById('edit-email').value            = user.email;
+
+  const planName = CONFIG.PLANS[user.plan]?.displayName || 'Nur Free';
+  document.getElementById('profile-plan-badge').textContent = planName;
+  document.getElementById('profile-plan-badge').className   = `badge ${user.plan !== 'free' ? 'badge-gold' : 'badge-muted'}`;
+
+  const rem = Auth.getRemainingMessages();
+  document.getElementById('stat-messages').textContent  = rem === 'unlimited' ? '∞' : rem;
+  document.getElementById('stat-bookmarks').textContent = (user.bookmarks?.length || 0);
+  document.getElementById('stat-member').textContent    = user.createdAt ? new Date(user.createdAt).toLocaleDateString('en-IN', { month:'short', year:'numeric' }) : '—';
+
+  // Subscription info
+  document.getElementById('subscription-info').innerHTML = user.plan === 'free'
+    ? `You're on the <strong style="color:var(--cream)">Nur Free</strong> plan — 15 AI messages/month.<br><a href="/subscription" style="color:var(--gold)">Upgrade to Hidayah Pro</a> for unlimited access.`
+    : `You're on the <strong style="color:var(--gold)">${planName}</strong> plan with unlimited AI access.${user.planUpdatedAt ? `<br>Activated: ${UI.formatDate(user.planUpdatedAt)}` : ''}`;
+
+  // ── Save profile
+  document.getElementById('profile-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn  = document.getElementById('save-profile-btn');
+    const name  = document.getElementById('edit-name').value.trim();
+    const email = document.getElementById('edit-email').value.trim();
+
+    document.getElementById('profile-success').classList.add('hidden');
+    document.getElementById('profile-error').classList.add('hidden');
+
+    UI.setButtonLoading(btn, true, 'Saving…');
+    const result = await Auth.updateProfile({ name, email });
+    UI.setButtonLoading(btn, false);
+
+    if (result.success) {
+      document.getElementById('profile-success').classList.remove('hidden');
+      document.getElementById('profile-name').textContent   = name;
+      document.getElementById('profile-avatar').textContent = name.charAt(0).toUpperCase();
+      document.getElementById('sidebar-name').textContent   = name;
+      UI.Toast.success('Saved', 'Profile updated!');
+    } else {
+      document.getElementById('profile-error-msg').textContent = result.error;
+      document.getElementById('profile-error').classList.remove('hidden');
+    }
+  });
+
+  // ── Change password
+  document.getElementById('password-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn     = document.getElementById('change-pw-btn');
+    const current = document.getElementById('current-pw').value;
+    const newPw   = document.getElementById('new-pw').value;
+    const confirm = document.getElementById('confirm-pw').value;
+
+    document.getElementById('pw-success').classList.add('hidden');
+    document.getElementById('pw-error').classList.add('hidden');
+
+    if (newPw !== confirm) {
+      document.getElementById('pw-error-msg').textContent = 'New passwords do not match.';
+      document.getElementById('pw-error').classList.remove('hidden');
+      return;
+    }
+
+    UI.setButtonLoading(btn, true, 'Updating…');
+    const result = await Auth.changePassword(current, newPw);
+    UI.setButtonLoading(btn, false);
+
+    if (result.success) {
+      document.getElementById('pw-success').classList.remove('hidden');
+      document.getElementById('password-form').reset();
+    } else {
+      document.getElementById('pw-error-msg').textContent = result.error;
+      document.getElementById('pw-error').classList.remove('hidden');
+    }
+  });
+
+  // ── Clear conversations
+  document.getElementById('clear-convs-btn').addEventListener('click', () => {
+    UI.showModal({
+      title: 'Clear All Conversations',
+      body:  'This will permanently delete all your AI chat history. This action cannot be undone.',
+      actions: [
+        { id: 'cancel', label: 'Cancel', class: 'btn-secondary', onClick: UI.closeModal },
+        { id: 'clear', label: 'Delete All', class: 'btn-danger', onClick: () => {
+          Chat.init();
+          Chat.clearAllConversations();
+          UI.closeModal();
+          UI.Toast.success('Cleared', 'All conversations deleted.');
+        }},
+      ],
+    });
+  });
+
+  // ── Logout
+  document.querySelectorAll('[data-action="logout"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      UI.showModal({ title: 'Sign Out', body: 'Are you sure?', actions: [
+        { id: 'cancel', label: 'Cancel', class: 'btn-secondary', onClick: UI.closeModal },
+        { id: 'logout', label: 'Sign Out', class: 'btn-danger', onClick: Auth.logout },
+      ]});
+    });
+  });
+});
+</script>
+</body>
+</html>
